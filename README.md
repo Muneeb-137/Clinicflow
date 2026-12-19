@@ -12,6 +12,39 @@ At its core, ClinicFlow features a **dynamic wait-time prediction engine** that 
 
 ---
 
+---
+
+## Live Demo & Testing
+
+**Live Application:** [https://clinicflowapp.ca](https://clinicflowapp.ca)
+
+ClinicFlow is deployed on AWS EC2 and available for interactive testing. No local installation or account registration is required.
+
+### Demo Credentials
+
+| Role | Email |
+|---|---|
+| Administrator | demo-admin@clinicflowapp.ca |
+| Receptionist | demo-desk@clinicflowapp.ca |
+| Physician | demo-doctor@clinicflowapp.ca |
+| Patient | sarah.mitchell@clinicflow.ca |
+
+**Password for all demo accounts:** `ClinicFlowDemo2026!`
+
+### Suggested Workflows to Explore
+
+- **Administrator:** Explore operational dashboards, patient records, staff management, and physician scheduling.
+- **Receptionist:** Book appointments, check in patients, and manage live patient queues.
+- **Physician:** View assigned appointments, manage consultations, and update provider availability.
+- **Patient:** Book appointments, view appointment history, and track live waiting times.
+
+To explore real-time synchronization, open different portals in separate browser profiles and observe how appointment and queue updates propagate across the platform.
+
+### Demo Environment
+
+The hosted demo uses an isolated PostgreSQL database containing fictional clinic and patient records.
+
+This environment is intended for demonstration and portfolio evaluation only. Please do not enter real personal or medical information.
 ## Overview
 
 Traditional clinic workflows often rely on manual queue tracking, disconnected scheduling systems, and static waiting-time estimates.
