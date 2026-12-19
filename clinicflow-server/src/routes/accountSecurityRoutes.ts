@@ -237,10 +237,22 @@ export async function finishPasswordSignIn(
   res: Response,
 ) {
   try {
-    if (await isTrustedDevice(adapter.type, account.id, req)) {
-      await issueSession(adapter.type, account.id, account.claims, req, res);
-      return res.json({ [adapter.responseKey]: account.publicUser });
-    }
+  const demoAccounts = (process.env.DEMO_ACCOUNTS ?? "")
+    .split(",")
+    .map((email) => email.trim().toLowerCase())
+    .filter(Boolean);
+
+  const isDemoAccount =
+    process.env.DEMO_MODE === "true" &&
+    demoAccounts.includes(account.email.toLowerCase());
+
+  if (
+    isDemoAccount ||
+    (await isTrustedDevice(adapter.type, account.id, req))
+  ) {
+    await issueSession(adapter.type, account.id, account.claims, req, res);
+    return res.json({ [adapter.responseKey]: account.publicUser });
+  }
 
     return res.json(
       await startLoginChallenge(adapter.type, {
@@ -264,6 +276,28 @@ const resetUrl = (type: AccountType, token: string) =>
 export function createAccountSecurityRouter(adapter: Adapter) {
   const router = express.Router();
   const name = adapter.type;
+
+  // Protect shared accounts in demo mode
+  router.use((req, res, next) => {
+    const restrictedRoutes = [
+      "/forgot-password",
+      "/reset-password",
+      "/change-password",
+      "/logout-everywhere",
+    ];
+
+    if (
+      process.env.DEMO_MODE === "true" &&
+      req.method === "POST" &&
+      restrictedRoutes.includes(req.path)
+    ) {
+      return res.status(403).json({
+        message: "This action is disabled in demo mode.",
+      });
+    }
+
+    next();
+  });
 
   const verifyLimit = authRateLimit({
     name: `${name}-login-verify`,

@@ -1,6 +1,8 @@
 import nodemailer from "nodemailer";
 
-const transporter = nodemailer.createTransport({
+const transporter = process.env.DEMO_MODE === "true"
+  ? nodemailer.createTransport({ jsonTransport: true })
+  : nodemailer.createTransport({
   host: process.env.SMTP_HOST,
   port: Number(process.env.SMTP_PORT ?? 587),
   secure: false,

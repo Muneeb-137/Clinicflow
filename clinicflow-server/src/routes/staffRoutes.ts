@@ -21,6 +21,34 @@ import {
 
 const router = express.Router();
 
+// Protect shared demo accounts
+router.use(
+  "/:staffType/:id",
+  (req, res, next) => {
+    if (process.env.DEMO_MODE === "true") {
+      const id = Number(req.params.id);
+      const staffType = req.params.staffType;
+
+      const isProtectedAccount =
+        (staffType === "staff" &&
+          [8, 9, 10].includes(id)) ||
+        (staffType === "doctor" && id === 7);
+
+      if (
+        isProtectedAccount &&
+        !["GET", "HEAD", "OPTIONS"].includes(req.method)
+      ) {
+        return res.status(403).json({
+          message:
+            "Shared demo accounts cannot be modified.",
+        });
+      }
+    }
+
+    next();
+  },
+);
+
 /* =========================================================
    STAFF LOGINS (staff_users)
 

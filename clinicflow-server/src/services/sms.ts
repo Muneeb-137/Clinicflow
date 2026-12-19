@@ -29,6 +29,9 @@ export type SmsCategory = "reminders" | "booking_updates" | "wait_updates";
 export const CLINIC_NAME = process.env.CLINIC_NAME?.trim() || "ClinicFlow";
 
 function twilioConfig() {
+  if (process.env.DEMO_MODE === "true") {
+  return null;
+}
   const accountSid = process.env.TWILIO_ACCOUNT_SID;
   const authToken = process.env.TWILIO_AUTH_TOKEN;
   const from = process.env.TWILIO_FROM_NUMBER;
